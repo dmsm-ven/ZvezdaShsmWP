@@ -11,7 +11,11 @@ get_template_part('template-parts/sections/page-banner');
   <!-- <div class="wrap reveal">
     <?php get_template_part('template-parts/sections/tariffs'); ?>
   </div> -->
-  <div style="text-align: center"><?php the_content(); ?></div>
+  <div class="wrap">
+    <div class="payment-content">
+      <?php the_content(); ?>
+    </div>
+  </div>
 </section>
 
 <?php
