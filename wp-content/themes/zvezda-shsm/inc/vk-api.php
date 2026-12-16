@@ -127,7 +127,13 @@ if (!function_exists('zvezda_vk_get_wall_photos')) {
         }
 
         $stale = get_transient($stale_key);
-        return is_array($stale) ? $stale : [];
+        if (is_array($stale)) {
+            return $stale;
+        }
+
+        // Avoid retrying a failed/empty API response on every page view.
+        set_transient($cache_key, [], 5 * MINUTE_IN_SECONDS);
+        return [];
     }
 }
 
