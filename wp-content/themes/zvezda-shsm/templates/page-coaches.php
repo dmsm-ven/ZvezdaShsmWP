@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Template Name: Тренеры
  * Template Post Type: page
@@ -7,16 +8,17 @@ get_header();
 get_template_part('template-parts/sections/page-banner');
 
 $coaches = new WP_Query([
-    'post_type' => 'coach',
-    'post_status' => 'publish',
-    'posts_per_page' => -1,
-    'orderby' => [
-        'menu_order' => 'ASC',
-        'date' => 'ASC',
-    ],
-    'no_found_rows' => true,
+  'post_type' => 'coach',
+  'post_status' => 'publish',
+  'posts_per_page' => -1,
+  'orderby' => [
+    'menu_order' => 'ASC',
+    'date' => 'ASC',
+  ],
+  'no_found_rows' => true,
 ]);
 ?>
+
 <section class="section coaches-directory">
   <div class="wrap reveal">
     <?php if ($coaches->have_posts()) : ?>

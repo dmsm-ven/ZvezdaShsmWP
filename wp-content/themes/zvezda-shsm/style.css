@@ -3299,8 +3299,8 @@ section[style*="background: #fff"] {
   flex: 0 0 168px;
   width: 168px;
   height: 200px;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: left top;
   background: #f1f2f5;
 }
 .page-coaches .coaches-directory-empty {
