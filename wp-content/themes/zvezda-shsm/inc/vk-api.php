@@ -40,19 +40,18 @@ if (!function_exists('zvezda_vk_get_wall_photos')) {
 
         for ($page = 0; $page < $max_pages && count($photos) < 16; $page++) {
             // The token is sent only in the server-side API request.
-            $url = add_query_arg([
-                'domain' => 'fc.zvezdaspb',
-                'count' => $posts_per_page,
-                'offset' => $offset,
-                'filter' => 'owner',
-                'access_token' => $token,
-                'v' => '5.199',
-            ], 'https://api.vk.com/method/wall.get');
-
-            $response = wp_remote_get($url, [
+            $response = wp_remote_post('https://api.vk.com/method/wall.get', [
                 'timeout' => 12,
                 'redirection' => 3,
                 'headers' => ['Accept' => 'application/json'],
+                'body' => [
+                    'domain' => 'fc.zvezdaspb',
+                    'count' => $posts_per_page,
+                    'offset' => $offset,
+                    'filter' => 'owner',
+                    'access_token' => $token,
+                    'v' => '5.199',
+                ],
             ]);
 
             if (is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200) {
