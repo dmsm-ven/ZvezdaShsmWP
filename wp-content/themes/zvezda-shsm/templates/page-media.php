@@ -3,17 +3,15 @@
  * Template Name: Медиа
  * Template Post Type: page
  */
+
+require_once get_template_directory() . '/inc/vk-api.php';
+
 get_header();
 get_template_part('template-parts/sections/page-banner');
 ?>
 <section class="section media-gallery-section">
   <div class="wrap reveal media-gallery-content">
-    <?php
-    while (have_posts()) :
-        the_post();
-        the_content();
-    endwhile;
-    ?>
+    <?php zvezda_vk_render_wall_gallery(); ?>
   </div>
 </section>
 
