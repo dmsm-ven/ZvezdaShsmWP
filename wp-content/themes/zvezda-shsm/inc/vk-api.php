@@ -39,18 +39,7 @@ if (!function_exists('zvezda_vk_get_wall_photos')) {
         $posts_per_page = 100;
 
         for ($page = 0; $page < $max_pages && count($photos) < 16; $page++) {
-            $response = wp_remote_get('https://api.vk.com/method/wall.get', [
-                'timeout' => 12,
-                'redirection' => 3,
-                'headers' => ['Accept' => 'application/json'],
-                'body' => [],
-            ]);
-
-            // Build the request with query arguments separately to keep the token server-side.
-            if (is_wp_error($response)) {
-                break;
-            }
-
+            // The token is sent only in the server-side API request.
             $url = add_query_arg([
                 'domain' => 'fc.zvezdaspb',
                 'count' => $posts_per_page,
