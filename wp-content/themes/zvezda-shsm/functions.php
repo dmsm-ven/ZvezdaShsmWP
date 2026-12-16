@@ -546,7 +546,7 @@ function zvezda_render_coach_titles_metabox($post)
 {
     wp_nonce_field('zvezda_save_coach_titles', 'zvezda_coach_titles_nonce');
     $titles = get_post_meta($post->ID, '_coach_titles_list', true);
-    if (!is_array($titles) || !$titles) {
+    if (!is_array($titles)) {
         $legacy = function_exists('get_field') ? get_field('coach_titles', $post->ID) : '';
         $titles = $legacy ? preg_split('/\\s*·\\s*|\\r?\\n/', $legacy) : [''];
     }
@@ -581,11 +581,9 @@ add_action('save_post_coach', function ($post_id) {
         return $value !== '';
     }));
 
-    if ($titles) {
-        update_post_meta($post_id, '_coach_titles_list', $titles);
-    } else {
-        delete_post_meta($post_id, '_coach_titles_list');
-    }
+    // Store an empty array as an explicit "no titles" value.
+    // This prevents legacy ACF values from reappearing after all rows are removed.
+    update_post_meta($post_id, '_coach_titles_list', $titles);
 }, 10);
 
 add_action('admin_footer-post.php', 'zvezda_coach_titles_admin_script');
