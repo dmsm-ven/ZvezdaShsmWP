@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Основные секции главной страницы из docs/main_page.html.
  * Контент статический; ACF будет подключён отдельным этапом.
@@ -8,17 +9,17 @@
 $banner_background = zvezda_home_field('banner_background_image');
 $banner_background_url = is_array($banner_background) ? ($banner_background['url'] ?? '') : '';
 $hero_background_style = $banner_background_url
-    ? '--hero-background-image: url("' . esc_url($banner_background_url) . '");'
-    : '';
+  ? '--hero-background-image: url("' . esc_url($banner_background_url) . '");'
+  : '';
 ?>
-<section class="hero"<?php if ($hero_background_style !== '') : ?> style="<?php echo esc_attr($hero_background_style); ?>"<?php endif; ?>>
+<section class="hero" <?php if ($hero_background_style !== '') : ?> style="<?php echo esc_attr($hero_background_style); ?>" <?php endif; ?>>
   <div class="wrap">
     <div class="badge"><i></i>Сезон 2026/27 · круглогодичный набор детей 5–12 лет</div>
     <h1><?php echo esc_html(zvezda_home_field('banner_title', 'Академия')); ?> <span style="white-space:nowrap"><?php echo esc_html(zvezda_setting('club_name')); ?></span> — <em><?php echo esc_html(zvezda_home_field('banner_subtitle', 'совершенствуйся играя')); ?></em></h1>
     <p class="lead"><?php echo nl2br(esc_html(zvezda_home_field('banner_description', 'Играй. Общайся. Расти. Развивайся. Тренеры с лицензиями UEFA, единая методика подготовки и соревнования Московской Федерации Футбола.'))); ?></p>
     <div class="actions">
       <a class="btn btn-hero" href="<?php echo esc_url(home_url('/#signup')); ?>">Записаться на пробную тренировку</a>
-      <a class="btn btn-ghost" href="https://wa.me/<?php echo esc_attr(zvezda_phone_digits()); ?>">Написать в WhatsApp</a>
+      <!-- <a class="btn btn-ghost" href="https://wa.me/<?php echo esc_attr(zvezda_phone_digits()); ?>">Написать в WhatsApp</a> -->
     </div>
     <div class="facts">
       <div><b><?php echo esc_html(zvezda_home_field('banner_fact_1_value', 'A / B / C')); ?></b><?php echo esc_html(zvezda_home_field('banner_fact_1_text', 'лицензии UEFA у тренеров')); ?></div>
@@ -31,16 +32,16 @@ $hero_background_style = $banner_background_url
 
 <div class="stats">
   <div class="wrap reveal on">
-<?php
-$stats_default_titles = ['', '1000+', 'с 2000 г.', '5–12 лет', '2 раза в год'];
-$stats_default_texts = ['', 'детей в сообществе Super Nova', 'работает международное сообщество', 'возраст учеников школы', 'футбольное тестирование игроков'];
-for ($i = 1; $i <= 4; $i++) :
-    // Keep compatibility with values saved under the previous stat_N_value field name.
-    $stat_title = zvezda_home_field("stat_{$i}_title", zvezda_home_field("stat_{$i}_value", $stats_default_titles[$i]));
-    $stat_text = zvezda_home_field("stat_{$i}_text", $stats_default_texts[$i]);
-?>
-    <div class="stat"><b><?php echo esc_html($stat_title); ?></b><span><?php echo esc_html($stat_text); ?></span></div>
-<?php endfor; ?>
+    <?php
+    $stats_default_titles = ['', '1000+', 'с 2000 г.', '5–12 лет', '2 раза в год'];
+    $stats_default_texts = ['', 'детей в сообществе Super Nova', 'работает международное сообщество', 'возраст учеников школы', 'футбольное тестирование игроков'];
+    for ($i = 1; $i <= 4; $i++) :
+      // Keep compatibility with values saved under the previous stat_N_value field name.
+      $stat_title = zvezda_home_field("stat_{$i}_title", zvezda_home_field("stat_{$i}_value", $stats_default_titles[$i]));
+      $stat_text = zvezda_home_field("stat_{$i}_text", $stats_default_texts[$i]);
+    ?>
+      <div class="stat"><b><?php echo esc_html($stat_title); ?></b><span><?php echo esc_html($stat_text); ?></span></div>
+    <?php endfor; ?>
   </div>
 </div>
 
@@ -51,9 +52,10 @@ for ($i = 1; $i <= 4; $i++) :
     <h2><?php echo esc_html(zvezda_home_field('age_title', 'Возрастные группы набора')); ?></h2>
     <p class="sub" style="margin-bottom:32px"><?php echo esc_html(zvezda_home_field('age_subtitle', 'Круглогодичный набор юных футболистов. Группы формируются по годам рождения, программа адаптирована под возраст.')); ?></p>
     <div class="grid g4">
-<?php for ($i = 1; $i <= 4; $i++) : $default_years = ['', '5–6', '7–8', '9–10', '11–12'][$i]; $default_texts = ['', 'Первые шаги в футболе: игра, координация, любовь к мячу', 'Базовая техника, работа с мячом, командные игры', 'Техника, тактические основы, товарищеские матчи', 'Соревнования МФФ, тестирование, подготовка к академиям'][$i]; ?>
-      <div class="card"><span class="num"><?php echo esc_html(zvezda_home_field("age_{$i}_years", $default_years)); ?></span><b><?php echo esc_html(zvezda_home_field("age_{$i}_years", $default_years)); ?> лет</b><span><?php echo esc_html(zvezda_home_field("age_{$i}_text", $default_texts)); ?></span></div>
-<?php endfor; ?>
+      <?php for ($i = 1; $i <= 4; $i++) : $default_years = ['', '5–6', '7–8', '9–10', '11–12'][$i];
+        $default_texts = ['', 'Первые шаги в футболе: игра, координация, любовь к мячу', 'Базовая техника, работа с мячом, командные игры', 'Техника, тактические основы, товарищеские матчи', 'Соревнования МФФ, тестирование, подготовка к академиям'][$i]; ?>
+        <div class="card"><span class="num"><?php echo esc_html(zvezda_home_field("age_{$i}_years", $default_years)); ?></span><b><?php echo esc_html(zvezda_home_field("age_{$i}_years", $default_years)); ?> лет</b><span><?php echo esc_html(zvezda_home_field("age_{$i}_text", $default_texts)); ?></span></div>
+      <?php endfor; ?>
     </div>
   </div>
 </section>
@@ -65,15 +67,21 @@ for ($i = 1; $i <= 4; $i++) :
     <h2><?php echo esc_html(zvezda_home_field('benefits_title', 'Что получает ваш ребёнок')); ?></h2>
     <p class="sub" style="margin-bottom:32px"><?php echo esc_html(zvezda_home_field('benefits_subtitle', 'В центре философии клуба — игрок. Главная задача школы — обучение и развитие игрока.')); ?></p>
     <div class="grid g2">
-<?php
-$benefit_icon_defaults = [
-'',
-];
-for ($i = 1; $i <= 6; $i++) :
-$icon = zvezda_home_field("benefit_{$i}_icon", '');
-?>
-      <div class="card"><div class="ico"><?php echo wp_kses($icon, ['svg' => ['width'=>true,'height'=>true,'viewBox'=>true,'fill'=>true,'stroke'=>true,'stroke-width'=>true,'stroke-linecap'=>true,'stroke-linejoin'=>true], 'path' => ['d'=>true], 'rect' => ['x'=>true,'y'=>true,'width'=>true,'height'=>true,'rx'=>true], 'circle' => ['cx'=>true,'cy'=>true,'r'=>true], 'line' => ['x1'=>true,'y1'=>true,'x2'=>true,'y2'=>true]]); ?></div><div><h3><?php echo esc_html(zvezda_home_field("benefit_{$i}_title", '')); ?></h3><p><?php echo esc_html(zvezda_home_field("benefit_{$i}_text", '')); ?></p></div></div>
-<?php endfor; ?>
+      <?php
+      $benefit_icon_defaults = [
+        '',
+      ];
+      for ($i = 1; $i <= 6; $i++) :
+        $icon = zvezda_home_field("benefit_{$i}_icon", '');
+      ?>
+        <div class="card">
+          <div class="ico"><?php echo wp_kses($icon, ['svg' => ['width' => true, 'height' => true, 'viewBox' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true], 'path' => ['d' => true], 'rect' => ['x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true], 'circle' => ['cx' => true, 'cy' => true, 'r' => true], 'line' => ['x1' => true, 'y1' => true, 'x2' => true, 'y2' => true]]); ?></div>
+          <div>
+            <h3><?php echo esc_html(zvezda_home_field("benefit_{$i}_title", '')); ?></h3>
+            <p><?php echo esc_html(zvezda_home_field("benefit_{$i}_text", '')); ?></p>
+          </div>
+        </div>
+      <?php endfor; ?>
     </div>
   </div>
 </section>
@@ -86,13 +94,13 @@ $icon = zvezda_home_field("benefit_{$i}_icon", '');
     <p class="sub" style="margin-bottom:32px">Тренировочный процесс курирует спортивный директор, тренеры работают по единой методике клуба.</p>
     <?php
     $home_coaches = new WP_Query([
-        'post_type' => 'coach',
-        'post_status' => 'publish',
-        'posts_per_page' => 2,
-        'meta_key' => 'coach_show_on_home',
-        'meta_value' => '1',
-        'orderby' => ['menu_order' => 'ASC', 'date' => 'ASC'],
-        'no_found_rows' => true,
+      'post_type' => 'coach',
+      'post_status' => 'publish',
+      'posts_per_page' => 2,
+      'meta_key' => 'coach_show_on_home',
+      'meta_value' => '1',
+      'orderby' => ['menu_order' => 'ASC', 'date' => 'ASC'],
+      'no_found_rows' => true,
     ]);
     ?>
     <?php if ($home_coaches->have_posts()) : ?>
@@ -136,49 +144,48 @@ $icon = zvezda_home_field("benefit_{$i}_icon", '');
     <?php
     $gallery_items = [];
     for ($gallery_index = 1; $gallery_index <= 3; $gallery_index++) {
-        $gallery_image = zvezda_home_field("gallery_image_{$gallery_index}");
-        if (!$gallery_image || !is_array($gallery_image) || empty($gallery_image['url'])) {
-            continue;
-        }
+      $gallery_image = zvezda_home_field("gallery_image_{$gallery_index}");
+      if (!$gallery_image || !is_array($gallery_image) || empty($gallery_image['url'])) {
+        continue;
+      }
 
-        $gallery_alt = zvezda_home_field("gallery_image_{$gallery_index}_alt");
-        if ($gallery_alt === '') {
-            $gallery_alt = $gallery_image['alt'] ?? '';
-        }
+      $gallery_alt = zvezda_home_field("gallery_image_{$gallery_index}_alt");
+      if ($gallery_alt === '') {
+        $gallery_alt = $gallery_image['alt'] ?? '';
+      }
 
-        $gallery_items[] = [
-            'ID' => !empty($gallery_image['ID']) ? absint($gallery_image['ID']) : 0,
-            'url' => $gallery_image['url'],
-            'alt' => $gallery_alt,
-        ];
+      $gallery_items[] = [
+        'ID' => !empty($gallery_image['ID']) ? absint($gallery_image['ID']) : 0,
+        'url' => $gallery_image['url'],
+        'alt' => $gallery_alt,
+      ];
     }
     ?>
     <?php if ($gallery_items) : ?>
-    <div class="gallery" aria-label="Фотогалерея клуба">
-      <?php foreach ($gallery_items as $gallery_index => $gallery_item) :
-        $gallery_image_id = !empty($gallery_item['ID']) ? absint($gallery_item['ID']) : 0;
-        $gallery_full_url = $gallery_image_id
+      <div class="gallery" aria-label="Фотогалерея клуба">
+        <?php foreach ($gallery_items as $gallery_index => $gallery_item) :
+          $gallery_image_id = !empty($gallery_item['ID']) ? absint($gallery_item['ID']) : 0;
+          $gallery_full_url = $gallery_image_id
             ? wp_get_attachment_image_url($gallery_image_id, 'full')
             : $gallery_item['url'];
-      ?>
-        <a
-          class="gallery-item fancybox"
-          href="<?php echo esc_url($gallery_full_url ?: $gallery_item['url']); ?>"
-          rel="home-gallery"
-          aria-label="<?php echo esc_attr($gallery_item['alt'] ?: 'Открыть фотографию ' . ($gallery_index + 1)); ?>"
-        >
-          <?php if ($gallery_image_id) : ?>
-            <?php echo wp_get_attachment_image($gallery_image_id, 'large', false, [
+        ?>
+          <a
+            class="gallery-item fancybox"
+            href="<?php echo esc_url($gallery_full_url ?: $gallery_item['url']); ?>"
+            rel="home-gallery"
+            aria-label="<?php echo esc_attr($gallery_item['alt'] ?: 'Открыть фотографию ' . ($gallery_index + 1)); ?>">
+            <?php if ($gallery_image_id) : ?>
+              <?php echo wp_get_attachment_image($gallery_image_id, 'large', false, [
                 'alt' => $gallery_item['alt'],
                 'loading' => 'lazy',
                 'decoding' => 'async',
-            ]); ?>
-          <?php else : ?>
-            <img src="<?php echo esc_url($gallery_item['url']); ?>" alt="<?php echo esc_attr($gallery_item['alt']); ?>" loading="lazy" decoding="async">
-          <?php endif; ?>
-        </a>
-      <?php endforeach; ?>
-    </div>
+              ]); ?>
+            <?php else : ?>
+              <img src="<?php echo esc_url($gallery_item['url']); ?>" alt="<?php echo esc_attr($gallery_item['alt']); ?>" loading="lazy" decoding="async">
+            <?php endif; ?>
+          </a>
+        <?php endforeach; ?>
+      </div>
     <?php endif; ?>
   </div>
 </section>
@@ -198,11 +205,11 @@ $icon = zvezda_home_field("benefit_{$i}_icon", '');
     <div class="grid g3">
       <?php
       $home_reviews = new WP_Query([
-          'post_type' => 'review',
-          'post_status' => 'publish',
-          'posts_per_page' => -1,
-          'orderby' => ['menu_order' => 'ASC', 'date' => 'ASC'],
-          'no_found_rows' => true,
+        'post_type' => 'review',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'orderby' => ['menu_order' => 'ASC', 'date' => 'ASC'],
+        'no_found_rows' => true,
       ]);
       ?>
       <?php if ($home_reviews->have_posts()) : while ($home_reviews->have_posts()) : $home_reviews->the_post();
@@ -213,13 +220,15 @@ $icon = zvezda_home_field("benefit_{$i}_icon", '');
           $review_date = function_exists('get_field') ? get_field('review_date', $review_id) : get_post_meta($review_id, 'review_date', true);
           if (!$review_text) continue;
       ?>
-        <div class="card">
-          <p><?php echo nl2br(esc_html($review_text)); ?></p>
-          <b><?php echo esc_html($review_author ?: get_the_title()); ?></b>
-          <?php if ($review_source) : ?><span class="rdate"><?php echo esc_html($review_source); ?></span><?php endif; ?>
-          <?php if ($review_date) : ?><span class="rdate"><?php echo esc_html($review_date); ?></span><?php endif; ?>
-        </div>
-      <?php endwhile; wp_reset_postdata(); endif; ?>
+          <div class="card">
+            <p><?php echo nl2br(esc_html($review_text)); ?></p>
+            <b><?php echo esc_html($review_author ?: get_the_title()); ?></b>
+            <?php if ($review_source) : ?><span class="rdate"><?php echo esc_html($review_source); ?></span><?php endif; ?>
+            <?php if ($review_date) : ?><span class="rdate"><?php echo esc_html($review_date); ?></span><?php endif; ?>
+          </div>
+      <?php endwhile;
+        wp_reset_postdata();
+      endif; ?>
     </div>
   </div>
 </section>
@@ -232,24 +241,27 @@ $icon = zvezda_home_field("benefit_{$i}_icon", '');
     <div class="faq-list" style="margin-top:20px">
       <?php
       $home_faq = new WP_Query([
-          'post_type' => 'faq',
-          'post_status' => 'publish',
-          'posts_per_page' => -1,
-          'orderby' => ['menu_order' => 'ASC', 'date' => 'ASC'],
-          'no_found_rows' => true,
+        'post_type' => 'faq',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'orderby' => ['menu_order' => 'ASC', 'date' => 'ASC'],
+        'no_found_rows' => true,
       ]);
       ?>
       <?php if ($home_faq->have_posts()) : ?>
-        <?php $faq_index = 0; while ($home_faq->have_posts()) : $home_faq->the_post();
+        <?php $faq_index = 0;
+        while ($home_faq->have_posts()) : $home_faq->the_post();
           $faq_answer = function_exists('get_field') ? get_field('faq_answer', get_the_ID()) : get_post_meta(get_the_ID(), 'faq_answer', true);
           if (!$faq_answer) continue;
         ?>
           <details<?php echo $faq_index === 0 ? ' open' : ''; ?>>
             <summary><?php the_title(); ?></summary>
             <div class="a"><?php echo nl2br(esc_html($faq_answer)); ?></div>
-          </details>
-        <?php $faq_index++; endwhile; wp_reset_postdata(); ?>
-      <?php endif; ?>
+            </details>
+          <?php $faq_index++;
+        endwhile;
+        wp_reset_postdata(); ?>
+        <?php endif; ?>
     </div>
   </div>
 </section>
@@ -260,9 +272,21 @@ $icon = zvezda_home_field("benefit_{$i}_icon", '');
     <div class="kicker">Три простых шага</div>
     <h2>Как записаться</h2>
     <div class="steps" style="margin-top:28px">
-      <div class="step"><div class="n">1</div><h3>Оставьте заявку</h3><p>Через форму ниже, по телефону или в WhatsApp — как удобнее.</p></div>
-      <div class="step"><div class="n">2</div><h3>Мы перезвоним</h3><p>Подберём группу по возрасту и удобные дни тренировок.</p></div>
-      <div class="step"><div class="n">3</div><h3>Приходите на тренировку</h3><p>Первое занятие бесплатно. Спортивная форма и обувь по погоде, приезжайте за 15 минут.</p></div>
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Оставьте заявку</h3>
+        <p>Через форму ниже, по телефону или в WhatsApp — как удобнее.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Мы перезвоним</h3>
+        <p>Подберём группу по возрасту и удобные дни тренировок.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Приходите на тренировку</h3>
+        <p>Первое занятие бесплатно. Спортивная форма и обувь по погоде, приезжайте за 15 минут.</p>
+      </div>
     </div>
   </div>
 </section>

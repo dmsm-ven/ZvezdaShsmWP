@@ -64,6 +64,21 @@ function zvezda_club_settings_sanitize($input)
         'topbar_dismiss_days' => min(3650, absint($input['topbar_dismiss_days'] ?? 7)),
     ];
 }
+
+/** САЙТ ВРЕМЕННО НЕ ОБСЛУЖИВАЕТСЯ 
+add_action('template_redirect', function () {
+    if (!current_user_can('edit_posts') && !is_admin()) {
+        status_header(503);
+        header('Retry-After: 3600');
+        wp_die(
+            '<h1>Сайт на техническом обслуживании</h1><p>Мы скоро вернемся. Загляните чуть позже.</p>',
+            'Техническое обслуживание',
+            ['response' => 503]
+        );
+    }
+});
+*/
+
 add_action('admin_menu', function () {
     add_menu_page(
         'Настройки клуба',
