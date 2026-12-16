@@ -109,7 +109,7 @@ $hero_background_style = $banner_background_url
           $coach_id = get_the_ID();
           $coach_name = function_exists('get_field') ? get_field('coach_full_name', $coach_id) : '';
           $coach_titles = get_post_meta($coach_id, '_coach_titles_list', true);
-          if (!is_array($coach_titles) || !$coach_titles) {
+          if (!is_array($coach_titles)) {
             $legacy_titles = function_exists('get_field') ? get_field('coach_titles', $coach_id) : '';
             $coach_titles = $legacy_titles ? preg_split('/\s*·\s*|\r?\n/', $legacy_titles) : [];
           }
