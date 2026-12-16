@@ -3767,3 +3767,10 @@ section[style*="background: #fff"] {
   display: block;
   margin: 12px auto 0;
 }
+
+
+/* Payment page: centered content column with left-aligned text. */
+.page-payment .payment-tariffs-section .payment-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
