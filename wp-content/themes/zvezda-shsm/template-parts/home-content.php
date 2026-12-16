@@ -90,7 +90,7 @@ $hero_background_style = $banner_background_url
 <section class="section" id="coaches" style="background:var(--bg-soft)">
   <div class="wrap reveal">
     <div class="kicker">Тренерский штаб</div>
-    <h2>Тренеры Академии</h2>
+    <h2>Наши тренеры</h2>
     <p class="sub" style="margin-bottom:32px">Тренировочный процесс курирует спортивный директор, тренеры работают по единой методике клуба.</p>
     <?php
     $home_coaches = new WP_Query([

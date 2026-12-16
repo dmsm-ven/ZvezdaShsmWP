@@ -77,7 +77,7 @@ add_action('template_redirect', function () {
         );
     }
 });
-*/
+ */
 
 add_action('admin_menu', function () {
     add_menu_page(
@@ -1186,7 +1186,7 @@ add_action('acf/init', function () {
         'menu_order' => 0,
         'fields' => [
             ['key' => 'field_zvezda_coaches_banner_kicker', 'label' => 'Надзаголовок', 'name' => 'page_banner_kicker', 'type' => 'text', 'default_value' => 'Тренерский штаб'],
-            ['key' => 'field_zvezda_coaches_banner_title', 'label' => 'Заголовок H1', 'name' => 'page_banner_title', 'type' => 'text', 'default_value' => 'Тренеры Академии'],
+            ['key' => 'field_zvezda_coaches_banner_title', 'label' => 'Заголовок H1', 'name' => 'page_banner_title', 'type' => 'text', 'default_value' => 'Наши тренеры'],
             ['key' => 'field_zvezda_coaches_banner_description', 'label' => 'Описание', 'name' => 'page_banner_description', 'type' => 'textarea', 'rows' => 3, 'default_value' => 'Лицензированные специалисты с опытом работы в сильнейших академиях Москвы и профессиональных клубах. Работу штаба курирует спортивный директор.'],
         ],
         'location' => [[[
