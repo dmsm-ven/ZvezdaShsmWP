@@ -9,10 +9,10 @@ $banner_kicker_default = $coaches_page
     ? 'Тренерский штаб'
     : ($schedule_page ? 'Расписание и стоимость' : ($media_page ? 'МЕДИА' : ($useful_page ? 'Полезное' : ($payment_page ? 'Оплата' : ($contacts_page ? 'Контакты' : '')))));
 $banner_title_default = $coaches_page
-    ? 'Тренеры Академии'
+    ? 'Тренеры'
     : ($schedule_page ? 'Тренировки в СК «Звездка»' : ($media_page ? 'Фото и видео клуба' : ($useful_page ? 'Материалы клуба' : ($payment_page ? 'Оплата и цены занятий' : ($contacts_page ? 'Как нас найти' : get_the_title())))));
 $banner_description_default = $coaches_page
-    ? 'Лицензированные специалисты с опытом работы в сильнейших академиях Москвы и профессиональных клубах. Работу штаба курирует спортивный директор.'
+    ? 'Лицензированные специалисты с опытом работы в профессиональных клубах. Работу штаба курирует спортивный директор.'
     : ($schedule_page
         ? 'г. Москва, м. Багратионовская, ул. Новозаводская, д. 27А, стр. 1. Поле с искусственной травой последнего поколения, зимой — занятия в зале.'
         : ($media_page
@@ -26,9 +26,9 @@ $banner_title = zvezda_inner_page_field('page_banner_title', $banner_title_defau
 $banner_description = zvezda_inner_page_field('page_banner_description', $banner_description_default);
 ?>
 <section class="page-hero">
-  <div class="wrap">
-    <?php if ($banner_kicker !== '') : ?><div class="kicker"><?php echo esc_html($banner_kicker); ?></div><?php endif; ?>
-    <h1><?php echo esc_html($banner_title); ?></h1>
-    <?php if ($banner_description !== '') : ?><p><?php echo nl2br(esc_html($banner_description)); ?></p><?php endif; ?>
-  </div>
+    <div class="wrap">
+        <?php if ($banner_kicker !== '') : ?><div class="kicker"><?php echo esc_html($banner_kicker); ?></div><?php endif; ?>
+        <h1><?php echo esc_html($banner_title); ?></h1>
+        <?php if ($banner_description !== '') : ?><p><?php echo nl2br(esc_html($banner_description)); ?></p><?php endif; ?>
+    </div>
 </section>
