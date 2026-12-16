@@ -1143,8 +1143,8 @@ a:focus-visible {
   .coach2 img {
     width: 100%;
     height: 260px;
-    object-fit: contain;
-    object-position: center;
+    object-fit: cover;
+    object-position: left top;
     flex: none;
   }
   .footer .top {
