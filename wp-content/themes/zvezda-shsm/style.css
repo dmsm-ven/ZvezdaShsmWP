@@ -3768,9 +3768,25 @@ section[style*="background: #fff"] {
   margin: 12px auto 0;
 }
 
-
 /* Payment page: centered content column with left-aligned text. */
 .page-payment .payment-tariffs-section .payment-content {
   max-width: 800px;
   margin: 0 auto;
 }
+
+/* Standard unordered list styling */
+/* Standard UL / LI styling */
+/* #content ul {
+  display: block;
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-left: 40px;
+  margin: 1em 0;
+}
+
+#content ul li {
+  display: list-item;
+  list-style-type: disc;
+  padding-left: 0;
+  margin-bottom: 0.4em;
+} */

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Template Name: Философия
  * Template Post Type: page
@@ -15,9 +16,14 @@ $method_image_alt = zvezda_inner_page_field('philosophy_method_image_alt', '');
 if ($method_image_alt === '' && is_array($method_image)) $method_image_alt = $method_image['alt'] ?? '';
 
 $priority_icons = [
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>',
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 10h.01M15 10h.01"></path></svg>',
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a7 7 0 0114 0c0 5.4-7 10-7 10z" transform="translate(0,-1)"></path><path d="M9 11l2 2 4-4"></path></svg>',
+  // Футбольное мастерство — футбольный мяч
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7l3 2 0 4-3 2-3-2V9z"></path><path d="M12 7l0-4M15 9l4-2M15 13l4 2M9 13l-4 2M9 9L5 7M12 15v6"></path></svg>',
+
+  // Характер и дисциплина — щит с галочкой
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>',
+
+  // Команда и результат — три человека
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3"></circle><path d="M5 20v-1a7 7 0 0114 0v1"></path><path d="M5 9a2.5 2.5 0 100-5M2 19v-1a5 5 0 013-4.6"></path><path d="M19 4a2.5 2.5 0 110 5M22 19v-1a5 5 0 00-3-4.6"></path></svg>',
 ];
 ?>
 <section class="section philosophy-section philosophy-section-light">
@@ -45,32 +51,23 @@ $priority_icons = [
     <div class="prose">
       <div class="kicker"><?php echo esc_html(zvezda_inner_page_field('philosophy_goals_kicker', 'Цели школы')); ?></div>
       <h2><?php echo esc_html(zvezda_inner_page_field('philosophy_goals_title', 'Что мы делаем')); ?></h2>
+      <p>На сочетании современных методик футбольной подготовки, систематических тренировок, соревновательного опыта и индивидуального подхода к развитию каждого ребёнка.</p>
+      <p>Наш принцип: каждый ребёнок важен, каждый шаг вперёд имеет значение, каждая победа начинается с работы над собой.</p>
+      <h3>Наши цели</h3>
+      <p>Главная цель ФК «Звезда ШСМ» — создание качественной системы подготовки юных футболистов, которая открывает детям возможности для спортивного роста и дальнейшего развития в футболе.</p>
+      <h3>Мы стремимся</h3>
       <ul class="checklist">
-        <?php for ($i = 1; $i <= 7; $i++) :
-          $goal = trim((string) zvezda_inner_page_field("philosophy_goal_{$i}", ''));
-          if ($goal !== '') : ?><li><?php echo esc_html($goal); ?></li><?php endif;
-        endfor; ?>
+        <li>Развивать футбольные таланты — выявлять способности детей, совершенствовать их технические, физические и тактические навыки.</li>
+        <li>Создавать условия для спортивного роста — обеспечивать регулярные тренировки, участие в соревнованиях, турнирах и учебно-тренировочных сборах.</li>
+        <li>Готовить перспективных футболистов — помогать наиболее мотивированным и способным воспитанникам двигаться к более высокому уровню футбольной подготовки.</li>
+        <li>Популяризировать детский футбол — привлекать детей к регулярным занятиям спортом, формировать интерес к футболу и здоровому образу жизни.</li>
+        <li>Развивать клубные традиции — создавать сильное футбольное сообщество, в котором ценятся командный дух, взаимное уважение и стремление к результату.</li>
       </ul>
+      <p>Мы верим, что большие футбольные достижения начинаются с первых тренировок, правильной подготовки и желания становиться лучше каждый день.</p>
     </div>
     <?php if (!empty($goals_image['ID'])) : ?>
       <?php echo wp_get_attachment_image((int) $goals_image['ID'], 'large', false, ['alt' => $goals_image_alt, 'loading' => 'lazy']); ?>
     <?php endif; ?>
-  </div>
-</section>
-
-<section class="section philosophy-section philosophy-section-light">
-  <div class="wrap split reveal <?php echo (is_array($method_image) && !empty($method_image['ID'])) ? 'has-image' : ''; ?>">
-    <?php if (!empty($method_image['ID'])) : ?>
-      <?php echo wp_get_attachment_image((int) $method_image['ID'], 'large', false, ['alt' => $method_image_alt, 'loading' => 'lazy']); ?>
-    <?php endif; ?>
-    <div class="prose">
-      <div class="kicker"><?php echo esc_html(zvezda_inner_page_field('philosophy_method_kicker', 'Как мы работаем')); ?></div>
-      <h2><?php echo esc_html(zvezda_inner_page_field('philosophy_method_title', 'Единая методика во всех группах')); ?></h2>
-      <?php for ($i = 1; $i <= 3; $i++) :
-        $paragraph = trim((string) zvezda_inner_page_field("philosophy_method_text_{$i}", ''));
-        if ($paragraph !== '') : ?><p><?php echo esc_html($paragraph); ?></p><?php endif;
-      endfor; ?>
-    </div>
   </div>
 </section>
 
