@@ -3153,7 +3153,8 @@ section[style*="background: #fff"] {
   background: #fff !important;
   color: #171717;
 }
-.page-about .about-section-soft h2 {
+.page-about .about-section-soft h2,
+.page-about .about-section-soft h3 {
   color: #171717 !important;
 }
 .page-about .about-section-soft .kicker {
@@ -3814,11 +3815,11 @@ section[style*="background: #fff"] {
   text-decoration: underline;
 }
 
-.about-content ul {
+.about-section ul {
   padding-left: 40px;
   list-style-position: outside;
 }
 
-.about-content ul > li {
+.about-section ul > li {
   display: list-item;
 }
