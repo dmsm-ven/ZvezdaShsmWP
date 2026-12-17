@@ -909,23 +909,6 @@ add_action('acf/init', function () {
         'type' => 'text',
         'default_value' => 'Что входит в абонемент',
     ];
-    $membership_defaults = [
-        'Первая пробная тренировка — бесплатно',
-        'Тренеры с лицензиями UEFA',
-        'Тестирование игроков 2 раза в год',
-        'Личный кабинет родителя в ProTrainUp',
-        'Централизованный медосмотр',
-        'Игровые дни по выходным',
-    ];
-    for ($i = 1; $i <= 6; $i++) {
-        $schedule_fields[] = [
-            'key' => "field_zvezda_membership_item_{$i}",
-            'label' => "Пункт {$i}",
-            'name' => "membership_item_{$i}",
-            'type' => 'text',
-            'default_value' => $membership_defaults[$i - 1],
-        ];
-    }
     acf_add_local_field_group([
         'key' => 'group_zvezda_home_schedule',
         'title' => 'Главная — Расписание и стоимость',
