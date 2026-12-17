@@ -42,6 +42,7 @@ $schedule_slots = [
       </div>
       <div class="card price">
         <h3><?php echo esc_html($membership_title); ?></h3>
+        <p>Абонемент включает регулярные тренировочные занятия согласно расписанию клуба.</p>
         <ul>
           <li>
             <strong>Бесплатная пробная тренировка</strong><br>
