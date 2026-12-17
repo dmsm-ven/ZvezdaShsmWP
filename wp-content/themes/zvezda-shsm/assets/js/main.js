@@ -52,6 +52,23 @@ document.addEventListener('DOMContentLoaded', () => {
  };
  videoCard?.addEventListener('click',loadVideo);
  videoCard?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();loadVideo();}});
+ // Show the mobile sticky signup only after the homepage hero has left the viewport.
+ const stickyCta=document.querySelector('.sticky-cta');
+ const hero=document.querySelector('.hero');
+ if(stickyCta && hero && 'IntersectionObserver' in window){
+  const mobileQuery=window.matchMedia('(max-width: 620px)');
+  const updateStickyCta=()=>stickyCta.classList.remove('is-visible');
+  updateStickyCta();
+  const heroObserver=new IntersectionObserver(entries=>{
+   if(!mobileQuery.matches){
+    stickyCta.classList.remove('is-visible');
+    return;
+   }
+   stickyCta.classList.toggle('is-visible',!entries[0].isIntersecting);
+  },{threshold:0});
+  heroObserver.observe(hero);
+  mobileQuery.addEventListener?.('change',updateStickyCta);
+ }
  const items=document.querySelectorAll('.reveal:not(.on)');
  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');observer.unobserve(e.target);}}),{threshold:.12});items.forEach(x=>observer.observe(x));}
  else items.forEach(x=>x.classList.add('on'));
