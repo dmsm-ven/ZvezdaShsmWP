@@ -890,17 +890,6 @@ add_action('acf/init', function () {
         'rows' => 3,
         'default_value' => 'Время указано по действующему расписанию — перед стартом сезона уточняется для каждой возрастной группы.',
     ];
-    $schedule_fields[] = ['key' => 'field_zvezda_tariffs_tab', 'label' => 'Тарифы', 'type' => 'tab', 'placement' => 'top'];
-    $tariff_defaults = [
-        ['5 000 ₽', '1 тренировка в неделю', 'Мягкий старт: для самых маленьких и для совмещения с другими секциями.'],
-        ['7 000 ₽', '2 тренировки в неделю', 'Стабильный ритм: техника и игровая практика каждую неделю.'],
-        ['9 500 ₽', '3 тренировки в неделю', 'Максимальный прогресс: полный тренировочный цикл плюс игровые дни.'],
-    ];
-    for ($i = 1; $i <= 3; $i++) {
-        $schedule_fields[] = ['key' => "field_zvezda_tariff_{$i}_price", 'label' => "Предложение {$i} — цена за месяц", 'name' => "tariff_{$i}_price", 'type' => 'text', 'default_value' => $tariff_defaults[$i - 1][0]];
-        $schedule_fields[] = ['key' => "field_zvezda_tariff_{$i}_per", 'label' => "Предложение {$i} — количество тренировок", 'name' => "tariff_{$i}_per", 'type' => 'text', 'default_value' => $tariff_defaults[$i - 1][1]];
-        $schedule_fields[] = ['key' => "field_zvezda_tariff_{$i}_description", 'label' => "Предложение {$i} — описание", 'name' => "tariff_{$i}_description", 'type' => 'textarea', 'rows' => 3, 'default_value' => $tariff_defaults[$i - 1][2]];
-    }
     $schedule_fields[] = ['key' => 'field_zvezda_membership_tab', 'label' => 'Что входит в абонемент', 'type' => 'tab', 'placement' => 'top'];
     $schedule_fields[] = [
         'key' => 'field_zvezda_membership_title',
