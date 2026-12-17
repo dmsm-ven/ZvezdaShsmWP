@@ -17,17 +17,6 @@ $schedule_slots = [
   ['label' => 'Воскресенье', 'value' => $get_editable_text('schedule_sunday', '15:00 — 16:15')],
   ['label' => 'Суббота / Воскресенье', 'value' => $get_editable_text('schedule_weekend', 'игровые дни')],
 ];
-$membership_items = [];
-for ($i = 1; $i <= 6; $i++) {
-  $membership_items[] = $get_editable_text("membership_item_{$i}", [
-    1 => 'Первая пробная тренировка — бесплатно',
-    2 => 'Тренеры с лицензиями UEFA',
-    3 => 'Тестирование игроков 2 раза в год',
-    4 => 'Личный кабинет родителя в ProTrainUp',
-    5 => 'Централизованный медосмотр',
-    6 => 'Игровые дни по выходным',
-  ][$i]);
-}
 ?>
 <section class="section sched" id="schedule" style="background:#fff">
   <div class="wrap reveal">
@@ -54,11 +43,26 @@ for ($i = 1; $i <= 6; $i++) {
       <div class="card price">
         <h3><?php echo esc_html($membership_title); ?></h3>
         <ul>
-          <?php foreach ($membership_items as $membership_text) :
-            if (trim((string) $membership_text) === '') continue;
-          ?>
-            <li><?php echo esc_html($membership_text); ?></li>
-          <?php endforeach; ?>
+          <li>
+            <strong>Бесплатная пробная тренировка</strong><br>
+            Возможность познакомиться с клубом, тренерами и тренировочным процессом перед принятием решения о зачислении.
+          </li>
+          <li>
+            <strong>Регулярные тренировочные занятия</strong><br>
+            Систематическая футбольная подготовка, направленная на развитие технических, физических и игровых навыков.
+          </li>
+          <li>
+            <strong>Два плановых тестирования в год</strong><br>
+            Оценка физической и технической подготовки воспитанников, отслеживание индивидуального прогресса и результатов обучения.
+          </li>
+          <li>
+            <strong>Игровая практика</strong><br>
+            Регулярные игровые дни по выходным, товарищеские встречи и возможность совершенствовать полученные навыки на футбольном поле.
+          </li>
+          <li>
+            <strong>Контроль спортивного прогресса</strong><br>
+            Отслеживание развития воспитанников, оценка результатов и рекомендации по дальнейшему совершенствованию футбольных навыков.
+          </li>
         </ul>
         <a class="btn btn-hero" href="<?php echo esc_url('#signup'); ?>" style="width:100%">Записаться бесплатно</a>
       </div>
