@@ -195,15 +195,21 @@ h2 {
   overflow: hidden;
   background: var(--brand-deep);
 }
-.hero::before {
-  content: "";
+.hero-background {
   position: absolute;
+  z-index: 0;
   inset: 0;
-  background: var(--hero-background-image, none) center 24% / cover no-repeat;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
 }
 .hero::after {
   content: "";
   position: absolute;
+  z-index: 1;
   inset: 0;
   background:
     linear-gradient(
