@@ -3790,3 +3790,27 @@ section[style*="background: #fff"] {
   padding-left: 0;
   margin-bottom: 0.4em;
 } */
+
+
+/* Dedicated schedule page: readable Gutenberg content on a light background. */
+.schedule-content-section {
+  background: #fff !important;
+  color: #171717 !important;
+}
+.schedule-content-section h1,
+.schedule-content-section h2,
+.schedule-content-section h3,
+.schedule-content-section h4,
+.schedule-content-section h5,
+.schedule-content-section h6 {
+  color: #171717 !important;
+}
+.schedule-content-section p,
+.schedule-content-section li,
+.schedule-content-section blockquote {
+  color: #444 !important;
+}
+.schedule-content-section a {
+  color: #c9000a !important;
+  text-decoration: underline;
+}
