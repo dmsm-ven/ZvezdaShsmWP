@@ -1264,15 +1264,6 @@ add_action('acf/init', function () {
         'active' => true,
     ]);
 
-    $goal_defaults = [
-        'Способствуем физическому развитию детей и юношей.',
-        'Содействуем развитию личности, дисциплине и навыкам взаимодействия в коллективе.',
-        'Развиваем позитивное отношение к физической активности.',
-        'Популяризируем спорт и здоровый образ жизни среди детей и молодёжи.',
-        'Совершенствуем футбольные навыки талантливой молодёжи.',
-        'Готовим конкурентоспособных футболистов для игры на местном и международном уровне.',
-        'Готовим и продвигаем юных футболистов в лучшие академии Москвы.',
-    ];
     $goals_fields = [
         ['key' => 'field_zvezda_philosophy_goals_tab', 'label' => 'Цели школы', 'type' => 'tab', 'placement' => 'top'],
         ['key' => 'field_zvezda_philosophy_goals_kicker', 'label' => 'Надзаголовок', 'name' => 'philosophy_goals_kicker', 'type' => 'text', 'default_value' => 'Цели школы'],
@@ -1280,15 +1271,6 @@ add_action('acf/init', function () {
         ['key' => 'field_zvezda_philosophy_goals_image', 'label' => 'Фотография', 'name' => 'philosophy_goals_image', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'large', 'library' => 'all'],
         ['key' => 'field_zvezda_philosophy_goals_image_alt', 'label' => 'ALT фотографии', 'name' => 'philosophy_goals_image_alt', 'type' => 'text', 'default_value' => 'Команда ФК Супер Нова с тренером'],
     ];
-    for ($i = 1; $i <= 7; $i++) {
-        $goals_fields[] = [
-            'key' => "field_zvezda_philosophy_goal_{$i}",
-            'label' => "Цель {$i}",
-            'name' => "philosophy_goal_{$i}",
-            'type' => 'text',
-            'default_value' => $goal_defaults[$i - 1],
-        ];
-    }
     acf_add_local_field_group([
         'key' => 'group_zvezda_philosophy_goals',
         'title' => 'Философия — Цели школы',
