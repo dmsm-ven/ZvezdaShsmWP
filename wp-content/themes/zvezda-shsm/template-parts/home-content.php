@@ -7,12 +7,32 @@
 ?>
 <?php
 $banner_background = zvezda_home_field('banner_background_image');
+$banner_background_id = is_array($banner_background)
+  ? absint($banner_background['ID'] ?? 0)
+  : (is_numeric($banner_background) ? absint($banner_background) : 0);
 $banner_background_url = is_array($banner_background) ? ($banner_background['url'] ?? '') : '';
-$hero_background_style = $banner_background_url
-  ? '--hero-background-image: url("' . esc_url($banner_background_url) . '");'
-  : '';
 ?>
-<section class="hero" <?php if ($hero_background_style !== '') : ?> style="<?php echo esc_attr($hero_background_style); ?>" <?php endif; ?>>
+<section class="hero">
+  <?php if ($banner_background_id) : ?>
+    <?php echo wp_get_attachment_image($banner_background_id, 'full', false, [
+      'class' => 'hero-background',
+      'alt' => '',
+      'aria-hidden' => 'true',
+      'loading' => 'eager',
+      'fetchpriority' => 'high',
+      'decoding' => 'async',
+      'sizes' => '100vw',
+    ]); ?>
+  <?php elseif ($banner_background_url) : ?>
+    <img
+      class="hero-background"
+      src="<?php echo esc_url($banner_background_url); ?>"
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async">
+  <?php endif; ?>
   <div class="wrap">
     <div class="badge"><i></i>Сезон 2026/27 · круглогодичный набор детей 5–12 лет</div>
     <h1><?php echo esc_html(zvezda_home_field('banner_title', 'Академия')); ?> <span style="white-space:nowrap"><?php echo esc_html(zvezda_setting('club_name')); ?></span> — <em><?php echo esc_html(zvezda_home_field('banner_subtitle', 'совершенствуйся играя')); ?></em></h1>
