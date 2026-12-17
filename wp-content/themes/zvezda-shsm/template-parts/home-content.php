@@ -75,9 +75,9 @@ $hero_background_style = $banner_background_url
       $default_texts = ['', 'Первые шаги в футболе: игра, координация, любовь к мячу', 'Базовая техника, работа с мячом, командные игры', 'Техника, тактические основы, товарищеские матчи', 'Соревнования МФФ, тестирование, подготовка'];
 
       for ($i = 1; $i <= 4; $i++) :
-        // ACF may contain both the age range and group title separated by a dash.
+        // Split only on the em dash; keep the dash inside age ranges such as 5–6.
         $age_heading = trim((string) zvezda_home_field("age_{$i}_years", $default_years[$i]));
-        $age_heading_parts = preg_split('/\\s*[—–-]\\s*/u', $age_heading, 2);
+        $age_heading_parts = explode('—', $age_heading, 2);
         $age_range = trim($age_heading_parts[0] ?? '');
         $age_group_title = trim($age_heading_parts[1] ?? '');
         if ($age_group_title === '') {
