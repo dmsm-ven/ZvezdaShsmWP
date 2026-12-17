@@ -22,9 +22,23 @@ $hero_background_style = $banner_background_url
       <!-- <a class="btn btn-ghost" href="https://wa.me/<?php echo esc_attr(zvezda_phone_digits()); ?>">Написать в WhatsApp</a> -->
     </div>
     <div class="facts">
-      <div><b><?php echo esc_html(zvezda_home_field('banner_fact_1_value', 'A / B / C')); ?></b><?php echo esc_html(zvezda_home_field('banner_fact_1_text', 'лицензии UEFA у тренеров')); ?></div>
-      <div><b><?php echo esc_html(zvezda_home_field('banner_fact_2_value', 'СК «Фили»')); ?></b><?php echo esc_html(zvezda_home_field('banner_fact_2_text', 'м. Багратионовская')); ?></div>
-      <div><b><?php echo esc_html(zvezda_home_field('banner_fact_3_value', '0 ₽')); ?></b><?php echo esc_html(zvezda_home_field('banner_fact_3_text', 'первая тренировка')); ?></div>
+      <?php
+      for ($i = 1; $i <= 3; $i++) :
+        // Do not show a fact when its value is empty.
+        $fact_value = zvezda_home_field("banner_fact_{$i}_value", '');
+        if (trim((string) $fact_value) === '') {
+          continue;
+        }
+
+        $fact_text_defaults = [
+          1 => 'лицензии UEFA у тренеров',
+          2 => 'м. Багратионовская',
+          3 => 'первая тренировка',
+        ];
+        $fact_text = zvezda_home_field("banner_fact_{$i}_text", $fact_text_defaults[$i]);
+      ?>
+        <div><b><?php echo esc_html($fact_value); ?></b><?php echo esc_html($fact_text); ?></div>
+      <?php endfor; ?>
     </div>
   </div>
 </section>
