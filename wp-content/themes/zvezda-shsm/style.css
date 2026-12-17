@@ -1174,6 +1174,38 @@ a:focus-visible {
   }
 }
 @media (max-width: 620px) {
+  .section {
+    padding: 60px 0;
+  }
+  .g2,
+  .g3,
+  .g4 {
+    grid-template-columns: 1fr;
+  }
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .gallery img {
+    height: 220px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .tariff .tag {
+    right: 16px;
+  }
+  .stats {
+    margin-top: -38px;
+  }
+  .stats .wrap {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    padding: 22px;
+  }
+  .header .phone {
+    display: none;
+  }
+
   /* Homepage hero: show the complete 16:9 photo above the text. */
   .hero {
     background: #080808;
@@ -1241,43 +1273,7 @@ a:focus-visible {
     font-size: 12px;
     line-height: 1.2;
   }
-}
 
-  .section {
-    padding: 60px 0;
-  }
-  .g2,
-  .g3,
-  .g4 {
-    grid-template-columns: 1fr;
-  }
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-  .gallery img {
-    height: 220px;
-  }
-  .steps {
-    grid-template-columns: 1fr;
-  }
-  .tariff .tag {
-    right: 16px;
-  }
-  .stats {
-    margin-top: -38px;
-  }
-  .stats .wrap {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    padding: 22px;
-  }
-  .header .phone {
-    display: none;
-  }
-  .hero .wrap {
-    padding-top: 64px;
-    padding-bottom: 104px;
-  }
   .footer .top {
     grid-template-columns: 1fr;
   }
@@ -1293,6 +1289,7 @@ a:focus-visible {
 }
 
 /* ===== внутренние страницы ===== */
+
 .page-hero {
   background: radial-gradient(
     1100px 460px at 82% -12%,
