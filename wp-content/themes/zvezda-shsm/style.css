@@ -2927,7 +2927,7 @@ section[style*="background: #fff"] {
 .section.sched td:last-child {
   color: #171717 !important;
   font-weight: 700;
-  white-space: nowrap;
+  white-space: normal;
   padding-right: 0;
 }
 .section.sched .note {
@@ -3790,7 +3790,6 @@ section[style*="background: #fff"] {
   padding-left: 0;
   margin-bottom: 0.4em;
 } */
-
 
 /* Dedicated schedule page: match the light schedule-table section. */
 .section.schedule-content-section {
