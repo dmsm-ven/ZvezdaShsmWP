@@ -24,7 +24,6 @@
         <a href="https://wa.me/<?php echo esc_attr(zvezda_phone_digits()); ?>">WhatsApp</a>
         <a href="<?php echo esc_url(zvezda_setting('telegram_url')); ?>">Telegram</a>
         <a href="<?php echo esc_url(zvezda_setting('vk_url')); ?>" target="_blank" rel="noopener">VK</a>
-        <a href="<?php echo esc_url(zvezda_setting('youtube_url')); ?>" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
     <div class="bottom">

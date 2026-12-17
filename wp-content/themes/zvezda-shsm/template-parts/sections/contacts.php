@@ -14,8 +14,7 @@ $map_embed_url = zvezda_map_embed_url();
         title="Карта расположения футбольного клуба"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
-        allowfullscreen
-      ></iframe>
+        allowfullscreen></iframe>
     </div>
   <?php endif; ?>
 
@@ -39,7 +38,7 @@ $map_embed_url = zvezda_map_embed_url();
       </div>
       <div class="contact-detail">
         <b>Соцсети</b>
-        <span><a href="<?php echo esc_url(zvezda_setting('vk_url')); ?>" target="_blank" rel="noopener noreferrer">VK</a> · <a href="<?php echo esc_url(zvezda_setting('youtube_url')); ?>" target="_blank" rel="noopener noreferrer">YouTube</a></span>
+        <span><a href="<?php echo esc_url(zvezda_setting('vk_url')); ?>" target="_blank" rel="noopener noreferrer">VK</a>
       </div>
     </div>
   </div>
