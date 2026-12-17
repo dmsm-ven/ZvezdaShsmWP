@@ -69,9 +69,29 @@ $hero_background_style = $banner_background_url
     <h2><?php echo esc_html(zvezda_home_field('age_title', 'Возрастные группы набора')); ?></h2>
     <p class="sub" style="margin-bottom:32px"><?php echo esc_html(zvezda_home_field('age_subtitle', 'Круглогодичный набор юных футболистов. Группы формируются по годам рождения, программа адаптирована под возраст.')); ?></p>
     <div class="grid g4">
-      <?php for ($i = 1; $i <= 4; $i++) : $default_years = ['', '5–6', '7–8', '9–10', '11–12'][$i];
-        $default_texts = ['', 'Первые шаги в футболе: игра, координация, любовь к мячу', 'Базовая техника, работа с мячом, командные игры', 'Техника, тактические основы, товарищеские матчи', 'Соревнования МФФ, тестирование, подготовка'][$i]; ?>
-        <div class="card"><span class="num"><?php echo esc_html(zvezda_home_field("age_{$i}_years", $default_years)); ?></span><span><?php echo esc_html(zvezda_home_field("age_{$i}_text", $default_texts)); ?></span></div>
+      <?php
+      $default_years = ['', '5–6', '7–8', '9–10', '11–12'];
+      $default_group_titles = ['', 'Первые шаги в футболе', 'Базовая техника', 'Техника и тактика', 'Соревнования и подготовка'];
+      $default_texts = ['', 'Первые шаги в футболе: игра, координация, любовь к мячу', 'Базовая техника, работа с мячом, командные игры', 'Техника, тактические основы, товарищеские матчи', 'Соревнования МФФ, тестирование, подготовка'];
+
+      for ($i = 1; $i <= 4; $i++) :
+        // ACF may contain both the age range and group title separated by a dash.
+        $age_heading = trim((string) zvezda_home_field("age_{$i}_years", $default_years[$i]));
+        $age_heading_parts = preg_split('/\\s*[—–-]\\s*/u', $age_heading, 2);
+        $age_range = trim($age_heading_parts[0] ?? '');
+        $age_group_title = trim($age_heading_parts[1] ?? '');
+        if ($age_group_title === '') {
+          $age_group_title = $default_group_titles[$i];
+        }
+        $age_description = zvezda_home_field("age_{$i}_text", $default_texts[$i]);
+      ?>
+        <div class="card">
+          <span class="num"><?php echo esc_html($age_range); ?></span>
+          <?php if ($age_group_title !== '') : ?>
+            <b class="age-title"><?php echo esc_html($age_group_title); ?></b>
+          <?php endif; ?>
+          <span class="age-description"><?php echo esc_html($age_description); ?></span>
+        </div>
       <?php endfor; ?>
     </div>
   </div>
