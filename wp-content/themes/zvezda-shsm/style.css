@@ -3813,3 +3813,12 @@ section[style*="background: #fff"] {
   color: #c9000a !important;
   text-decoration: underline;
 }
+
+.about-content ul {
+  padding-left: 40px;
+  list-style-position: outside;
+}
+
+.about-content ul > li {
+  display: list-item;
+}
