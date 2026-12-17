@@ -1174,6 +1174,75 @@ a:focus-visible {
   }
 }
 @media (max-width: 620px) {
+  /* Homepage hero: show the complete 16:9 photo above the text. */
+  .hero {
+    background: #080808;
+  }
+  .hero-background {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: top center;
+  }
+  .hero::after {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.08) 0%,
+      rgba(0, 0, 0, 0.02) 55%,
+      #080808 100%
+    );
+  }
+  .hero .wrap {
+    padding-top: calc(56.25vw + 18px);
+    padding-bottom: 48px;
+  }
+  .hero .badge {
+    gap: 6px;
+    font-size: 8px;
+    padding: 6px 10px;
+    margin-bottom: 16px;
+  }
+  .hero .badge i {
+    width: 6px;
+    height: 6px;
+  }
+  .hero h1 {
+    font-size: 20px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero .lead {
+    font-size: 11px;
+    line-height: 1.45;
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+  .hero .actions {
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .hero .actions .btn {
+    min-height: 40px;
+    padding: 9px 16px;
+    font-size: 12px;
+  }
+  .hero .facts {
+    gap: 14px 20px;
+  }
+  .hero .facts div {
+    font-size: 8px;
+    line-height: 1.4;
+  }
+  .hero .facts b {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}
+
   .section {
     padding: 60px 0;
   }
