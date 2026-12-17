@@ -1278,7 +1278,11 @@ a:focus-visible {
   .footer .top {
     grid-template-columns: 1fr;
   }
+  /* Keep the sticky signup hidden until the hero banner is fully scrolled past. */
   .sticky-cta {
+    display: none;
+  }
+  .sticky-cta.is-visible {
     display: block;
   }
   body {
