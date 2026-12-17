@@ -4,6 +4,7 @@ $schedule_subtitle = zvezda_front_page_field('schedule_subtitle', 'Поле с �
 $schedule_days_title = zvezda_front_page_field('schedule_days_title', 'Расписание · сезон 2026/27');
 $schedule_footer = zvezda_front_page_field('schedule_footer', 'Время указано по действующему расписанию — перед стартом сезона уточняется для каждой возрастной группы.');
 $membership_title = zvezda_front_page_field('membership_title', 'Что входит в абонемент');
+$schedule_weekend = zvezda_front_page_field('schedule_weekend', 'игровые дни');
 $get_editable_text = function ($field_name, $default = '') {
   return zvezda_front_page_field($field_name, $default);
 };
@@ -30,6 +31,7 @@ $schedule_slots = [
           <tbody>
             <?php foreach ($schedule_slots as $schedule_slot) :
               if (trim((string) $schedule_slot['value']) === '') continue;
+              if ($schedule_slot['label'] === 'Воскресенье' && trim((string) $schedule_weekend) !== '') continue;
             ?>
               <tr>
                 <td><?php echo esc_html($schedule_slot['label']); ?></td>
