@@ -125,18 +125,30 @@ $banner_background_url = is_array($banner_background) ? ($banner_background['url
     <p class="sub" style="margin-bottom:32px"><?php echo esc_html(zvezda_home_field('benefits_subtitle', 'В центре философии клуба — игрок. Главная задача школы — обучение и развитие игрока.')); ?></p>
     <div class="grid g2">
       <?php
-      $benefit_icon_defaults = [
-        '',
-      ];
       for ($i = 1; $i <= 6; $i++) :
         $icon = zvezda_home_field("benefit_{$i}_icon", '');
+        $title = zvezda_home_field("benefit_{$i}_title", '');
+        $description = zvezda_home_field("benefit_{$i}_text", '');
+
+        // Skip the entire benefit card when all three fields are empty.
+        if (trim((string) $icon) === '' && trim((string) $title) === '' && trim((string) $description) === '') {
+          continue;
+        }
       ?>
         <div class="card">
-          <div class="ico"><?php echo wp_kses($icon, ['svg' => ['width' => true, 'height' => true, 'viewBox' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true], 'path' => ['d' => true], 'rect' => ['x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true], 'circle' => ['cx' => true, 'cy' => true, 'r' => true], 'line' => ['x1' => true, 'y1' => true, 'x2' => true, 'y2' => true]]); ?></div>
-          <div>
-            <h3><?php echo esc_html(zvezda_home_field("benefit_{$i}_title", '')); ?></h3>
-            <p><?php echo esc_html(zvezda_home_field("benefit_{$i}_text", '')); ?></p>
-          </div>
+          <?php if (trim((string) $icon) !== '') : ?>
+            <div class="ico"><?php echo wp_kses($icon, ['svg' => ['width' => true, 'height' => true, 'viewBox' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true], 'path' => ['d' => true], 'rect' => ['x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true], 'circle' => ['cx' => true, 'cy' => true, 'r' => true], 'line' => ['x1' => true, 'y1' => true, 'x2' => true, 'y2' => true]]); ?></div>
+          <?php endif; ?>
+          <?php if (trim((string) $title) !== '' || trim((string) $description) !== '') : ?>
+            <div>
+              <?php if (trim((string) $title) !== '') : ?>
+                <h3><?php echo esc_html($title); ?></h3>
+              <?php endif; ?>
+              <?php if (trim((string) $description) !== '') : ?>
+                <p><?php echo esc_html($description); ?></p>
+              <?php endif; ?>
+            </div>
+          <?php endif; ?>
         </div>
       <?php endfor; ?>
     </div>
