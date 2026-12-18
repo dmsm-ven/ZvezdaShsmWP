@@ -263,7 +263,7 @@ $banner_background_url = is_array($banner_background) ? ($banner_background['url
 <?php get_template_part('template-parts/sections/schedule'); ?>
 
 
-<?php get_template_part('template-parts/sections/video'); ?>
+<?php get_template_part('template-parts/sections/media-videos'); ?>
 
 
 <section class="section rev">
