@@ -210,52 +210,7 @@ $banner_background_url = is_array($banner_background) ? ($banner_background['url
 
 <section class="section gallery-section" style="background:var(--bg-soft)">
   <div class="wrap reveal">
-    <?php
-    $gallery_items = [];
-    for ($gallery_index = 1; $gallery_index <= 3; $gallery_index++) {
-      $gallery_image = zvezda_home_field("gallery_image_{$gallery_index}");
-      if (!$gallery_image || !is_array($gallery_image) || empty($gallery_image['url'])) {
-        continue;
-      }
-
-      $gallery_alt = zvezda_home_field("gallery_image_{$gallery_index}_alt");
-      if ($gallery_alt === '') {
-        $gallery_alt = $gallery_image['alt'] ?? '';
-      }
-
-      $gallery_items[] = [
-        'ID' => !empty($gallery_image['ID']) ? absint($gallery_image['ID']) : 0,
-        'url' => $gallery_image['url'],
-        'alt' => $gallery_alt,
-      ];
-    }
-    ?>
-    <?php if ($gallery_items) : ?>
-      <div class="gallery" aria-label="Фотогалерея клуба">
-        <?php foreach ($gallery_items as $gallery_index => $gallery_item) :
-          $gallery_image_id = !empty($gallery_item['ID']) ? absint($gallery_item['ID']) : 0;
-          $gallery_full_url = $gallery_image_id
-            ? wp_get_attachment_image_url($gallery_image_id, 'full')
-            : $gallery_item['url'];
-        ?>
-          <a
-            class="gallery-item fancybox"
-            href="<?php echo esc_url($gallery_full_url ?: $gallery_item['url']); ?>"
-            rel="home-gallery"
-            aria-label="<?php echo esc_attr($gallery_item['alt'] ?: 'Открыть фотографию ' . ($gallery_index + 1)); ?>">
-            <?php if ($gallery_image_id) : ?>
-              <?php echo wp_get_attachment_image($gallery_image_id, 'large', false, [
-                'alt' => $gallery_item['alt'],
-                'loading' => 'lazy',
-                'decoding' => 'async',
-              ]); ?>
-            <?php else : ?>
-              <img src="<?php echo esc_url($gallery_item['url']); ?>" alt="<?php echo esc_attr($gallery_item['alt']); ?>" loading="lazy" decoding="async">
-            <?php endif; ?>
-          </a>
-        <?php endforeach; ?>
-      </div>
-    <?php endif; ?>
+    <?php zvezda_vk_render_wall_gallery(4, 'gallery'); ?>
   </div>
 </section>
 
