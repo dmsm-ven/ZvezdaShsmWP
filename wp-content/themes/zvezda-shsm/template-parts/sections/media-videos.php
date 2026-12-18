@@ -1,4 +1,7 @@
 <?php
+// This partial is shared by the homepage and the Media page; load VK API helpers here.
+require_once get_stylesheet_directory() . '/inc/vk-api.php';
+
 $videos = function_exists('zvezda_vk_get_wall_videos') ? zvezda_vk_get_wall_videos() : [];
 $main_video = !empty($videos) ? $videos[0] : null;
 ?>
