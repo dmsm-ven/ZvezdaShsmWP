@@ -26,6 +26,7 @@ function zvezda_club_settings_defaults()
         'club_name' => 'ФК «СУПЕР НОВА»',
         'footer_description' => 'Детско-юношеский футбольный клуб и школа футбола. Тренировочный процесс — под руководством тренеров с лицензиями UEFA.',
         'topbar_dismiss_days' => 7,
+        'vk_gallery_photo_count' => 16,
     ];
 }
 function zvezda_setting($key, $default = '')
@@ -62,6 +63,7 @@ function zvezda_club_settings_sanitize($input)
         'club_name' => sanitize_text_field($input['club_name'] ?? ''),
         'footer_description' => sanitize_textarea_field($input['footer_description'] ?? ''),
         'topbar_dismiss_days' => min(3650, absint($input['topbar_dismiss_days'] ?? 7)),
+        'vk_gallery_photo_count' => min(32, max(4, absint($input['vk_gallery_photo_count'] ?? 16))),
     ];
 }
 
@@ -160,6 +162,22 @@ function zvezda_render_club_settings_page()
                 <tr>
                     <th><label for="zvezda-topbar-dismiss-days">Срок скрытия верхнего баннера</label></th>
                     <td><input id="zvezda-topbar-dismiss-days" name="zvezda_club_settings[topbar_dismiss_days]" value="<?php echo esc_attr($settings['topbar_dismiss_days']); ?>" type="number" min="0" max="3650" step="1" class="small-text"> дней<p class="description">Через указанное количество дней после закрытия баннер появится снова. Значение 0 отключает запоминание закрытия. По умолчанию — 7 дней.</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th><label for="zvezda-vk-gallery-photo-count">Количество фотографий в галерее VK</label></th>
+                    <td>
+                        <input
+                            id="zvezda-vk-gallery-photo-count"
+                            name="zvezda_club_settings[vk_gallery_photo_count]"
+                            type="range"
+                            min="4"
+                            max="32"
+                            step="1"
+                            value="<?php echo esc_attr($settings['vk_gallery_photo_count']); ?>"
+                            oninput="document.getElementById('zvezda-vk-gallery-photo-count-value').textContent = this.value">
+                        <strong id="zvezda-vk-gallery-photo-count-value"><?php echo esc_html($settings['vk_gallery_photo_count']); ?></strong> фото
+                        <p class="description">Количество последних фотографий со стены сообщества VK. Допустимый диапазон — от 4 до 32. По умолчанию — 16.</p>
                     </td>
                 </tr>
             </table>
