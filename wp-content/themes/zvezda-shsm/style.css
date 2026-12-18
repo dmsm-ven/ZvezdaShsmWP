@@ -1081,15 +1081,22 @@ a:focus-visible {
 
 /* фото-акценты */
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 18px;
 }
-.gallery img {
+.gallery > figure.wp-block-image {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r);
+}
+.gallery > figure.wp-block-image img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
   border-radius: var(--r);
   transition: 0.25s;
@@ -1185,10 +1192,7 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
   .gallery {
-    grid-template-columns: 1fr;
-  }
-  .gallery img {
-    height: auto;
+    grid-template-columns: 1fr !important;
   }
   .steps {
     grid-template-columns: 1fr;
