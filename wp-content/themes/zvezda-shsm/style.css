@@ -3422,24 +3422,14 @@ section[style*="background: #fff"] {
   }
 }
 
-/* Media page: responsive WordPress block gallery, unlimited images via the editor. */
-.page-media .media-gallery-section {
-  background: #fff !important;
-  color: #171717 !important;
-}
-.page-media .media-gallery-content > :first-child {
-  margin-top: 0;
-}
-.page-media .media-gallery-content > :last-child {
-  margin-bottom: 0;
-}
-.page-media .media-gallery-content .wp-block-gallery {
+/* Media page: responsive VK / WordPress photo gallery. */
+.media-gallery-section .media-gallery-content .wp-block-gallery {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px !important;
   margin: 0;
 }
-.page-media .media-gallery-content .wp-block-gallery figure.wp-block-image {
+.media-gallery-section .media-gallery-content .wp-block-gallery figure.wp-block-image {
   width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
@@ -3447,37 +3437,30 @@ section[style*="background: #fff"] {
   border-radius: var(--r);
   background: #f1f2f5;
 }
-.page-media .media-gallery-content .wp-block-gallery figure.wp-block-image img {
+.media-gallery-section .media-gallery-content .wp-block-gallery figure.wp-block-image img {
   display: block;
   width: 100%;
-  height: 290px;
-  object-fit: cover;
+  height: 260px;
+  object-fit: cover !important;
+  object-position: center;
   transition: transform 0.25s ease;
 }
-.page-media
-  .media-gallery-content
-  .wp-block-gallery
-  figure.wp-block-image:hover
-  img {
+.media-gallery-section .media-gallery-content .wp-block-gallery figure.wp-block-image:hover img {
   transform: scale(1.025);
 }
-.page-media .media-gallery-content .wp-block-image figcaption {
+.media-gallery-section .media-gallery-content .wp-block-image figcaption {
   color: #555;
 }
 @media (max-width: 980px) {
-  .page-media .media-gallery-content .wp-block-gallery {
+  .media-gallery-section .media-gallery-content .wp-block-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 620px) {
-  .page-media .media-gallery-content .wp-block-gallery {
+  .media-gallery-section .media-gallery-content .wp-block-gallery {
     gap: 10px !important;
   }
-  .page-media
-    .media-gallery-content
-    .wp-block-gallery
-    figure.wp-block-image
-    img {
+  .media-gallery-section .media-gallery-content .wp-block-gallery figure.wp-block-image img {
     height: 190px;
   }
 }
