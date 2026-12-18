@@ -70,20 +70,11 @@ if (!function_exists('zvezda_vk_get_wall_photos')) {
             $items = $payload['response']['items'];
 
             foreach ($items as $post) {
-                $attachment_groups = [];
-                if (!empty($post['attachments']) && is_array($post['attachments'])) {
-                    $attachment_groups[] = $post['attachments'];
-                }
-                if (!empty($post['copy_history']) && is_array($post['copy_history'])) {
-                    foreach ($post['copy_history'] as $copied_post) {
-                        if (!empty($copied_post['attachments']) && is_array($copied_post['attachments'])) {
-                            $attachment_groups[] = $copied_post['attachments'];
-                        }
-                    }
+                if (empty($post['attachments']) || !is_array($post['attachments'])) {
+                    continue;
                 }
 
-                foreach ($attachment_groups as $attachments) {
-                  foreach ($attachments as $attachment) {
+                foreach ($post['attachments'] as $attachment) {
                     if (($attachment['type'] ?? '') !== 'photo' || empty($attachment['photo']['sizes']) || !is_array($attachment['photo']['sizes'])) {
                         continue;
                     }
@@ -241,11 +232,20 @@ if (!function_exists('zvezda_vk_get_wall_videos')) {
             $items = $payload['response']['items'];
 
             foreach ($items as $post) {
-                if (empty($post['attachments']) || !is_array($post['attachments'])) {
-                    continue;
+                $attachment_groups = [];
+                if (!empty($post['attachments']) && is_array($post['attachments'])) {
+                    $attachment_groups[] = $post['attachments'];
+                }
+                if (!empty($post['copy_history']) && is_array($post['copy_history'])) {
+                    foreach ($post['copy_history'] as $copied_post) {
+                        if (!empty($copied_post['attachments']) && is_array($copied_post['attachments'])) {
+                            $attachment_groups[] = $copied_post['attachments'];
+                        }
+                    }
                 }
 
-                foreach ($post['attachments'] as $attachment) {
+                foreach ($attachment_groups as $attachments) {
+                    foreach ($attachments as $attachment) {
                     $type = $attachment['type'] ?? '';
                     if (!in_array($type, ['video', 'clip'], true) || empty($attachment[$type]) || !is_array($attachment[$type])) {
                         continue;
@@ -316,7 +316,7 @@ if (!function_exists('zvezda_vk_get_wall_videos')) {
                     if (count($videos) >= 5) {
                         break 3;
                     }
-                  }
+                    }
                 }
             }
 
