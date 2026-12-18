@@ -17,6 +17,6 @@ get_template_part('template-parts/sections/page-banner');
 </section>
 
 <?php
-get_template_part('template-parts/sections/video');
+get_template_part('template-parts/sections/media-videos');
 get_template_part('template-parts/sections/signup');
 get_footer();
