@@ -18,7 +18,6 @@ function zvezda_club_settings_defaults()
         'email' => 'info@fcsupernova.ru',
         'vk_url' => 'https://vk.com/fcsupernova',
         'telegram_url' => 'https://t.me/fcsupernovamoscow',
-        'youtube_url' => 'https://www.youtube.com/@fcsupernova',
         'yandex_reviews_url' => 'https://yandex.com/maps/org/fc_super_nova_moscow/155444875307/reviews/',
         'map_embed_url' => '',
         'address' => 'Россия, г. Москва, ул. Новозаводская, 27А стр. 1 (СК «Фили»), м. Багратионовская',
@@ -55,7 +54,6 @@ function zvezda_club_settings_sanitize($input)
         'email' => sanitize_email($input['email'] ?? ''),
         'vk_url' => esc_url_raw($input['vk_url'] ?? ''),
         'telegram_url' => esc_url_raw($input['telegram_url'] ?? ''),
-        'youtube_url' => esc_url_raw($input['youtube_url'] ?? ''),
         'yandex_reviews_url' => esc_url_raw($input['yandex_reviews_url'] ?? ''),
         'map_embed_url' => esc_url_raw($input['map_embed_url'] ?? ''),
         'address' => sanitize_text_field($input['address'] ?? ''),
@@ -133,10 +131,6 @@ function zvezda_render_club_settings_page()
                     <td><input id="zvezda-map-embed" class="large-text" name="zvezda_club_settings[map_embed_url]" value="<?php echo esc_attr($settings['map_embed_url']); ?>" type="url" placeholder="https://yandex.ru/map-widget/v1/...">
                         <p class="description">В Яндекс.Картах откройте «Поделиться» → «Встроить карту» и скопируйте URL из атрибута src тега iframe (только сам URL, не весь HTML-код). Поддерживается URL виджета Яндекс.Карт или Google Maps Embed.</p>
                     </td>
-                </tr>
-                <tr>
-                    <th><label for="zvezda-youtube">Адрес YouTube</label></th>
-                    <td><input id="zvezda-youtube" class="regular-text" name="zvezda_club_settings[youtube_url]" value="<?php echo esc_attr($settings['youtube_url']); ?>" type="url"></td>
                 </tr>
                 <tr>
                     <th><label for="zvezda-address">Физический адрес</label></th>
