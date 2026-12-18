@@ -856,23 +856,6 @@ add_action('acf/init', function () {
         'active' => true,
     ]);
 
-    // Homepage video: the video is loaded only after the visitor clicks the preview.
-    acf_add_local_field_group([
-        'key' => 'group_zvezda_home_video',
-        'title' => 'Главная — Видео',
-        'menu_order' => 6,
-        'fields' => [
-            ['key' => 'field_zvezda_video_title', 'label' => 'Заголовок H2', 'name' => 'video_title', 'type' => 'text', 'default_value' => 'Смотрите матчи клуба'],
-            ['key' => 'field_zvezda_video_subtitle', 'label' => 'Подзаголовок', 'name' => 'video_subtitle', 'type' => 'textarea', 'rows' => 2, 'default_value' => 'Записи матчей и трансляции — на YouTube-канале ФК «СУПЕР НОВА» ТВ.'],
-            ['key' => 'field_zvezda_video_url', 'label' => 'URL видео YouTube', 'name' => 'video_url', 'type' => 'url', 'instructions' => 'Вставьте ссылку на конкретное видео YouTube (watch, youtu.be, shorts или embed).'],
-            ['key' => 'field_zvezda_video_preview_image', 'label' => 'Preview Image', 'name' => 'video_preview_image', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'large', 'library' => 'all', 'instructions' => 'Изображение показывается до клика. Сам YouTube iframe загружается только после нажатия.'],
-        ],
-        'location' => $location,
-        'position' => 'normal',
-        'style' => 'default',
-        'active' => true,
-    ]);
-
     // Schedule and membership content use ordinary text fields (compatible with ACF Free).
     $schedule_fields = [
         ['key' => 'field_zvezda_schedule_title', 'label' => 'Заголовок H2', 'name' => 'schedule_title', 'type' => 'text', 'default_value' => 'Тренировки в СК «Фили»'],
