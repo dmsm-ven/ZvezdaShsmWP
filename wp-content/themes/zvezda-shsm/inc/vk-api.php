@@ -145,9 +145,9 @@ if (!function_exists('zvezda_vk_render_wall_gallery')) {
     /**
      * Render VK photos with the same gallery classes as the former Gutenberg block.
      */
-    function zvezda_vk_render_wall_gallery()
+    function zvezda_vk_render_wall_gallery($limit = null, $gallery_class = '')
     {
-        $photos = zvezda_vk_get_wall_photos();
+        $photos = zvezda_vk_get_wall_photos($limit);
 
         if (!$photos) {
             if (current_user_can('manage_options')) {
@@ -156,7 +156,8 @@ if (!function_exists('zvezda_vk_render_wall_gallery')) {
             return;
         }
 
-        echo '<figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex">';
+        $gallery_class = $gallery_class !== '' ? ' ' . sanitize_html_class($gallery_class) : '';
+        echo '<figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex' . esc_attr($gallery_class) . '">';
 
         foreach ($photos as $photo) {
             $width = (int) $photo['width'];
