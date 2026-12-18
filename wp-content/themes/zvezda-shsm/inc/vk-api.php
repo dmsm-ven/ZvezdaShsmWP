@@ -171,3 +171,151 @@ if (!function_exists('zvezda_vk_render_wall_gallery')) {
         echo '</figure>';
     }
 }
+
+
+if (!function_exists('zvezda_vk_get_wall_videos')) {
+    /**
+     * Return the newest five video attachments from the club's VK wall.
+     *
+     * @return array<int, array{player:string,thumbnail:string,title:string,video_id:string,date:int}>
+     */
+    function zvezda_vk_get_wall_videos()
+    {
+        $cache_key = 'zvezda_vk_wall_videos_v1';
+        $cached = get_transient($cache_key);
+
+        if (is_array($cached)) {
+            return $cached;
+        }
+
+        $stale_key = $cache_key . '_stale';
+        $token = defined('ZVEZDA_VK_ACCESS_TOKEN') ? trim((string) ZVEZDA_VK_ACCESS_TOKEN) : '';
+
+        if ($token === '') {
+            $stale = get_transient($stale_key);
+            return is_array($stale) ? $stale : [];
+        }
+
+        $videos = [];
+        $offset = 0;
+        $max_pages = 5;
+        $posts_per_page = 100;
+
+        for ($page = 0; $page < $max_pages && count($videos) < 5; $page++) {
+            $response = wp_remote_post('https://api.vk.com/method/wall.get', [
+                'timeout' => 12,
+                'redirection' => 3,
+                'headers' => ['Accept' => 'application/json'],
+                'body' => [
+                    'domain' => 'fc.zvezdaspb',
+                    'count' => $posts_per_page,
+                    'offset' => $offset,
+                    'filter' => 'owner',
+                    'access_token' => $token,
+                    'v' => '5.199',
+                ],
+            ]);
+
+            if (is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200) {
+                break;
+            }
+
+            $payload = json_decode(wp_remote_retrieve_body($response), true);
+            if (!is_array($payload) || !empty($payload['error']) || empty($payload['response']['items']) || !is_array($payload['response']['items'])) {
+                break;
+            }
+
+            $items = $payload['response']['items'];
+
+            foreach ($items as $post) {
+                if (empty($post['attachments']) || !is_array($post['attachments'])) {
+                    continue;
+                }
+
+                foreach ($post['attachments'] as $attachment) {
+                    $type = $attachment['type'] ?? '';
+                    if (!in_array($type, ['video', 'clip'], true) || empty($attachment[$type]) || !is_array($attachment[$type])) {
+                        continue;
+                    }
+
+                    $video = $attachment[$type];
+                    $player = isset($video['player']) ? esc_url_raw($video['player']) : '';
+                    $player_host = $player ? strtolower((string) wp_parse_url($player, PHP_URL_HOST)) : '';
+
+                    // Only embed VK's own player; never output an arbitrary URL from wall data.
+                    if (!$player || !in_array($player_host, ['vk.com', 'www.vk.com', 'vkvideo.ru', 'www.vkvideo.ru'], true)) {
+                        continue;
+                    }
+
+                    $thumbnail = '';
+                    $image_sizes = [];
+
+                    if (!empty($video['image']) && is_array($video['image'])) {
+                        $image_sizes = $video['image'];
+                    } elseif (!empty($video['first_frame']) && is_array($video['first_frame'])) {
+                        $image_sizes = $video['first_frame'];
+                    }
+
+                    if ($image_sizes) {
+                        usort($image_sizes, static function ($a, $b) {
+                            return ((int) ($a['width'] ?? 0) * (int) ($a['height'] ?? 0))
+                                <=> ((int) ($b['width'] ?? 0) * (int) ($b['height'] ?? 0));
+                        });
+
+                        foreach ($image_sizes as $image_size) {
+                            if (!empty($image_size['url']) && wp_http_validate_url($image_size['url'])) {
+                                $thumbnail = esc_url_raw($image_size['url']);
+                            }
+                        }
+                    }
+
+                    if ($thumbnail === '') {
+                        foreach (['photo_800', 'photo_320', 'photo_130'] as $photo_field) {
+                            if (!empty($video[$photo_field]) && wp_http_validate_url($video[$photo_field])) {
+                                $thumbnail = esc_url_raw($video[$photo_field]);
+                                break;
+                            }
+                        }
+                    }
+
+                    if ($thumbnail === '') {
+                        continue;
+                    }
+
+                    $videos[] = [
+                        'player' => $player,
+                        'thumbnail' => $thumbnail,
+                        'title' => sanitize_text_field($video['title'] ?? 'Видео ФК «Звезда»'),
+                        'video_id' => absint($video['owner_id'] ?? 0) . '_' . absint($video['id'] ?? 0),
+                        'date' => absint($post['date'] ?? $video['date'] ?? 0),
+                    ];
+
+                    if (count($videos) >= 5) {
+                        break 2;
+                    }
+                }
+            }
+
+            $offset += count($items);
+            if (count($items) < $posts_per_page) {
+                break;
+            }
+        }
+
+        $videos = array_slice($videos, 0, 5);
+
+        if ($videos) {
+            set_transient($cache_key, $videos, 30 * MINUTE_IN_SECONDS);
+            set_transient($stale_key, $videos, 7 * DAY_IN_SECONDS);
+            return $videos;
+        }
+
+        $stale = get_transient($stale_key);
+        if (is_array($stale)) {
+            return $stale;
+        }
+
+        set_transient($cache_key, [], 5 * MINUTE_IN_SECONDS);
+        return [];
+    }
+}
