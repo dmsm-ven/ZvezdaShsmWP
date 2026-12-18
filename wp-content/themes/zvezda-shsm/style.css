@@ -3497,6 +3497,13 @@ section[style*="background: #fff"] {
   height: 100%;
   border: 0;
 }
+.media-videos-section .media-videos-current-title {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 2px;
+}
 .media-videos-section .media-videos-thumbnails {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
