@@ -1,5 +1,7 @@
 <?php
 
+require_once get_stylesheet_directory() . '/inc/vk-api.php';
+
 /**
  * Основные секции главной страницы из docs/main_page.html.
  * Контент статический; ACF будет подключён отдельным этапом.
