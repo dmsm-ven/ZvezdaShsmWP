@@ -10,11 +10,11 @@
 get_header();
 get_template_part('template-parts/sections/page-banner');
 ?>
-<!-- <section class="section media-gallery-section">
+<section class="section media-gallery-section">
   <div class="wrap reveal media-gallery-content">
-    <?php /*zvezda_vk_render_wall_gallery(); */ ?>
+    <?php zvezda_vk_render_wall_gallery();  ?>
   </div>
-</section> -->
+</section>
 
 <?php
 get_template_part('template-parts/sections/video');
