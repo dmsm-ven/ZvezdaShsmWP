@@ -5,7 +5,7 @@
  * Template Post Type: page
  */
 
-require_once get_template_directory() . '/inc/vk-api.php';
+require_once get_stylesheet_directory() . '/inc/vk-api.php';
 
 get_header();
 get_template_part('template-parts/sections/page-banner');
