@@ -12,13 +12,17 @@ if (!defined('ABSPATH')) {
 
 if (!function_exists('zvezda_vk_get_wall_photos')) {
     /**
-     * Return the newest 16 photos attached to posts on the club's VK wall.
+     * Return the requested number of newest photos attached to posts on the club's VK wall.
      *
      * @return array<int, array{url:string,width:int,height:int,photo_id:string}>
      */
-    function zvezda_vk_get_wall_photos()
+    function zvezda_vk_get_wall_photos($limit = null)
     {
-        $cache_key = 'zvezda_vk_wall_photos_v1';
+        if ($limit === null) {
+            $limit = function_exists('zvezda_setting') ? zvezda_setting('vk_gallery_photo_count', 16) : 16;
+        }
+        $limit = min(32, max(4, absint($limit)));
+        $cache_key = 'zvezda_vk_wall_photos_v2_' . $limit;
         $cached = get_transient($cache_key);
 
         if (is_array($cached)) {
@@ -38,7 +42,7 @@ if (!function_exists('zvezda_vk_get_wall_photos')) {
         $max_pages = 5;
         $posts_per_page = 100;
 
-        for ($page = 0; $page < $max_pages && count($photos) < 16; $page++) {
+        for ($page = 0; $page < $max_pages && count($photos) < $limit; $page++) {
             // The token is sent only in the server-side API request.
             $response = wp_remote_post('https://api.vk.com/method/wall.get', [
                 'timeout' => 12,
@@ -66,11 +70,20 @@ if (!function_exists('zvezda_vk_get_wall_photos')) {
             $items = $payload['response']['items'];
 
             foreach ($items as $post) {
-                if (empty($post['attachments']) || !is_array($post['attachments'])) {
-                    continue;
+                $attachment_groups = [];
+                if (!empty($post['attachments']) && is_array($post['attachments'])) {
+                    $attachment_groups[] = $post['attachments'];
+                }
+                if (!empty($post['copy_history']) && is_array($post['copy_history'])) {
+                    foreach ($post['copy_history'] as $copied_post) {
+                        if (!empty($copied_post['attachments']) && is_array($copied_post['attachments'])) {
+                            $attachment_groups[] = $copied_post['attachments'];
+                        }
+                    }
                 }
 
-                foreach ($post['attachments'] as $attachment) {
+                foreach ($attachment_groups as $attachments) {
+                  foreach ($attachments as $attachment) {
                     if (($attachment['type'] ?? '') !== 'photo' || empty($attachment['photo']['sizes']) || !is_array($attachment['photo']['sizes'])) {
                         continue;
                     }
@@ -105,7 +118,7 @@ if (!function_exists('zvezda_vk_get_wall_photos')) {
                         'date' => absint($post['date'] ?? 0),
                     ];
 
-                    if (count($photos) >= 16) {
+                    if (count($photos) >= $limit) {
                         break 2;
                     }
                 }
@@ -118,7 +131,7 @@ if (!function_exists('zvezda_vk_get_wall_photos')) {
         }
 
         // wall.get returns posts newest-first; retain that order and cap at 16.
-        $photos = array_slice($photos, 0, 16);
+        $photos = array_slice($photos, 0, $limit);
 
         if ($photos) {
             set_transient($cache_key, $photos, 30 * MINUTE_IN_SECONDS);
@@ -181,7 +194,7 @@ if (!function_exists('zvezda_vk_get_wall_videos')) {
      */
     function zvezda_vk_get_wall_videos()
     {
-        $cache_key = 'zvezda_vk_wall_videos_v1';
+        $cache_key = 'zvezda_vk_wall_videos_v2';
         $cached = get_transient($cache_key);
 
         if (is_array($cached)) {
@@ -240,8 +253,18 @@ if (!function_exists('zvezda_vk_get_wall_videos')) {
 
                     $video = $attachment[$type];
                     $player = isset($video['player']) ? esc_url_raw($video['player']) : '';
-                    $player_host = $player ? strtolower((string) wp_parse_url($player, PHP_URL_HOST)) : '';
 
+                    // Some wall.get responses omit "player". Public VK videos can still
+                    // be embedded through VK's standard video_ext.php endpoint.
+                    if ($player === '' && !empty($video['owner_id']) && !empty($video['id'])) {
+                        $player = 'https://vk.com/video_ext.php?oid=' . (int) $video['owner_id']
+                            . '&id=' . (int) $video['id'];
+                        if (!empty($video['access_key'])) {
+                            $player .= '&hash=' . rawurlencode((string) $video['access_key']);
+                        }
+                    }
+
+                    $player_host = $player ? strtolower((string) wp_parse_url($player, PHP_URL_HOST)) : '';
                     // Only embed VK's own player; never output an arbitrary URL from wall data.
                     if (!$player || !in_array($player_host, ['vk.com', 'www.vk.com', 'vkvideo.ru', 'www.vkvideo.ru'], true)) {
                         continue;
@@ -291,8 +314,9 @@ if (!function_exists('zvezda_vk_get_wall_videos')) {
                     ];
 
                     if (count($videos) >= 5) {
-                        break 2;
+                        break 3;
                     }
+                  }
                 }
             }
 
