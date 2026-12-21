@@ -26,7 +26,7 @@ function zvezda_club_settings_defaults()
         'footer_description' => 'Детско-юношеский футбольный клуб и школа футбола. Тренировочный процесс — под руководством тренеров с лицензиями UEFA.',
         'topbar_dismiss_days' => 7,
         'vk_gallery_photo_count' => 16,
-        'vk_video_cache_minutes' => 120,
+        'vk_media_cache_minutes' => 120,
     ];
 }
 function zvezda_setting($key, $default = '')
@@ -63,7 +63,7 @@ function zvezda_club_settings_sanitize($input)
         'footer_description' => sanitize_textarea_field($input['footer_description'] ?? ''),
         'topbar_dismiss_days' => min(3650, absint($input['topbar_dismiss_days'] ?? 7)),
         'vk_gallery_photo_count' => min(32, max(4, absint($input['vk_gallery_photo_count'] ?? 16))),
-        'vk_video_cache_minutes' => min(1440, max(30, absint($input['vk_video_cache_minutes'] ?? 120))),
+        'vk_media_cache_minutes' => min(1440, max(30, absint($input['vk_media_cache_minutes'] ?? 120))),
     ];
 }
 
@@ -98,6 +98,11 @@ add_action('admin_init', function () {
 
 add_action('update_option_zvezda_club_settings', function () {
     delete_transient('zvezda_vk_wall_videos_v2');
+    for ($limit = 4; $limit <= 32; $limit++) {
+        $photo_cache_key = 'zvezda_vk_wall_photos_v2_' . $limit;
+        delete_transient($photo_cache_key);
+        delete_transient($photo_cache_key . '_stale');
+    }
 });
 function zvezda_render_club_settings_page()
 {
@@ -181,19 +186,19 @@ function zvezda_render_club_settings_page()
                     </td>
                 </tr>
                 <tr>
-                    <th><label for="zvezda-vk-video-cache-minutes">Кэширование видео VK</label></th>
+                    <th><label for="zvezda-vk-media-cache-minutes">Кэширование фото и видео VK</label></th>
                     <td>
                         <input
-                            id="zvezda-vk-video-cache-minutes"
-                            name="zvezda_club_settings[vk_video_cache_minutes]"
+                            id="zvezda-vk-media-cache-minutes"
+                            name="zvezda_club_settings[vk_media_cache_minutes]"
                             type="range"
                             min="30"
                             max="1440"
                             step="30"
-                            value="<?php echo esc_attr($settings['vk_video_cache_minutes']); ?>"
-                            oninput="document.getElementById('zvezda-vk-video-cache-minutes-value').textContent = this.value">
-                        <strong id="zvezda-vk-video-cache-minutes-value"><?php echo esc_html($settings['vk_video_cache_minutes']); ?></strong> мин.
-                        <p class="description">Как часто обновлять список последних видео со стены VK. Допустимый диапазон — от 30 минут до 24 часов. По умолчанию — 120 минут.</p>
+                            value="<?php echo esc_attr($settings['vk_media_cache_minutes']); ?>"
+                            oninput="document.getElementById('zvezda-vk-media-cache-minutes-value').textContent = this.value">
+                        <strong id="zvezda-vk-media-cache-minutes-value"><?php echo esc_html($settings['vk_media_cache_minutes']); ?></strong> мин.
+                        <p class="description">Как часто обновлять фотографии и видео со стены VK. Допустимый диапазон — от 30 минут до 24 часов. По умолчанию — 120 минут.</p>
                     </td>
                 </tr>
             </table>
