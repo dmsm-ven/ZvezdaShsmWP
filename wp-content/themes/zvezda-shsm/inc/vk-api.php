@@ -330,7 +330,9 @@ if (!function_exists('zvezda_vk_get_wall_videos')) {
         $videos = array_slice($videos, 0, 5);
 
         if ($videos) {
-            set_transient($cache_key, $videos, 30 * MINUTE_IN_SECONDS);
+            $cache_minutes = function_exists('zvezda_setting') ? absint(zvezda_setting('vk_video_cache_minutes', 120)) : 120;
+            $cache_minutes = min(1440, max(30, $cache_minutes));
+            set_transient($cache_key, $videos, $cache_minutes * MINUTE_IN_SECONDS);
             set_transient($stale_key, $videos, 7 * DAY_IN_SECONDS);
             return $videos;
         }
