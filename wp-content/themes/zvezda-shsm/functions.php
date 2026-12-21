@@ -95,6 +95,10 @@ add_action('admin_menu', function () {
 add_action('admin_init', function () {
     register_setting('zvezda_club_settings_group', 'zvezda_club_settings', ['sanitize_callback' => 'zvezda_club_settings_sanitize']);
 });
+
+add_action('update_option_zvezda_club_settings', function () {
+    delete_transient('zvezda_vk_wall_videos_v2');
+});
 function zvezda_render_club_settings_page()
 {
     if (!current_user_can('manage_options')) return;
